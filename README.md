@@ -44,6 +44,7 @@ Below is a full list of the custom options this template implements:
 | `admin_password`         | string | `password`                 | The password for the initial admin user                                                                                                                                                                                                                               |
 | `admin_user`             | string | `admin`                    | The name of the initial admin user                                                                                                                                                                                                                                    |
 | `db_name`                | string | The sites name             | The name of the MySQL database to create and install to                                                                                                                                                                                                               |
+| `custom_domain`          | string | First entry in `hosts:`    | Override the WordPress site URL used during installation. Useful when you want to decouple the WordPress URL from the `hosts:` list, e.g. for subdirectory installs or staging environments. The domain must still be present in `hosts:` for nginx routing to work.  |
 | `db_prefix`              | string | `wp_`                      | The WP table prefix                                                                                                                                                                                                                                                   |
 | `delete_default_plugins` | bool   | `false`                    | Deletes the Hello Dolly and Akismet plugins on install                                                                                                                                                                                                                |
 | `install_test_content`   | bool   | `false`                    | When first installing WordPress, run the importer and import standard test content from github.com/poststatus/wptest                                                                                                                                                  |
@@ -287,4 +288,5 @@ custom:
     admin_password: password # Only on install of WordPress
     admin_email: admin@local.test # Only on install of WordPress
     live_url: http://example.com # Redirect any uploads not found locally to this domain
+    custom_domain: myclient-staging.test # Override the WordPress site URL (must also be in hosts:)
 ```

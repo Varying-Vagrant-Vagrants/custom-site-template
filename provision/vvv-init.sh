@@ -9,7 +9,9 @@ echo " * Custom site template provisioner ${VVV_SITE_NAME} - downloads and insta
 DB_NAME=$(get_config_value 'db_name' "${VVV_SITE_NAME}")
 DB_NAME=${DB_NAME//[\\\/\.\<\>\:\"\'\|\?\!\*]/}
 DB_PREFIX=$(get_config_value 'db_prefix' 'wp_')
-DOMAIN=$(get_primary_host "${VVV_SITE_NAME}".test)
+# Allow the WordPress site URL to be set explicitly via custom: > custom_domain in config.yml.
+# Falls back to the first host in the hosts: list, or site-name.test if no hosts are defined.
+DOMAIN=$(get_config_value 'custom_domain' "$(get_primary_host "${VVV_SITE_NAME}".test)")
 PUBLIC_DIR=$(get_config_value 'public_dir' "public_html")
 if [[ ! "$PUBLIC_DIR" =~ ^"/" ]]; then
   PUBLIC_DIR="/${PUBLIC_DIR}"
